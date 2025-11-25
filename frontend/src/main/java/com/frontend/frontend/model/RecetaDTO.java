@@ -104,4 +104,32 @@ public class RecetaDTO {
     public String toString() {
         return nombre + " - " + tiempoPreparacion + " min";
     }
+
+    private java.util.List<RecetaMediaDTO> media;
+    private java.util.List<ComentarioDTO> comentarios;
+    private java.util.List<ValoracionDTO> valoraciones;
+
+    public java.util.List<RecetaMediaDTO> getMedia() {
+        return media;
+    }
+
+    public void setMedia(java.util.List<RecetaMediaDTO> media) {
+        this.media = media;
+    }
+
+    public java.util.List<ComentarioDTO> getComentarios() {
+        return comentarios;
+    }
+
+    public void setComentarios(java.util.List<ComentarioDTO> comentarios) {
+        this.comentarios = comentarios;
+    }
+
+    public java.util.List<ValoracionDTO> getValoraciones() {
+        return valoraciones;
+    }
+
+    public void setValoraciones(java.util.List<ValoracionDTO> valoraciones) {
+        this.valoraciones = valoraciones;
+    }
 }

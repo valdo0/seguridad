@@ -1,12 +1,12 @@
 
 INSERT INTO users (email, password, username)
-VALUES ('juan.perez@example.com', '$2a$10$wRfZ99gV3psUtydNY/d.huptK4ajBn.a9rMxjPb76Wi2FJbYmBwwC', 'juanperez');
+VALUES ('juan.perez@example.com', '$2a$10$B2B6z9FdWyeDJC.GMgY8aO6a9h6gC.tIUOs056MWKJhhwanrz0AqG', 'juanperez');
 
 INSERT INTO users (email, password, username)
-VALUES ('maria.gonzalez@example.com', '$2a$10$wRfZ99gV3psUtydNY/d.huptK4ajBn.a9rMxjPb76Wi2FJbYmBwwC', 'mariagonzalez');
+VALUES ('maria.gonzalez@example.com', '$2a$10$B2B6z9FdWyeDJC.GMgY8aO6a9h6gC.tIUOs056MWKJhhwanrz0AqG', 'mariagonzalez');
 
 INSERT INTO users (email, password, username)
-VALUES ('se.valdivia@duocuc.cl', '$2a$10$wRfZ99gV3psUtydNY/d.huptK4ajBn.a9rMxjPb76Wi2FJbYmBwwC', 'se.valdivia');
+VALUES ('se.valdivia@duocuc.cl', '$2a$10$B2B6z9FdWyeDJC.GMgY8aO6a9h6gC.tIUOs056MWKJhhwanrz0AqG', 'se.valdivia');
 
 
 INSERT INTO recetas (nombre, tipo_cocina, ingredientes, pais_origen, dificultad, tiempo_coccion, instrucciones, imagen_url, popular)
