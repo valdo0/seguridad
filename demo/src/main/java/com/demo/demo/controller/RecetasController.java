@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.demo.demo.dto.RecetaDTO;
 import com.demo.demo.models.Receta;
 import com.demo.demo.service.RecetaService;
 
@@ -25,12 +26,12 @@ public class RecetasController {
     }
 
     @GetMapping("/home")
-    public ResponseEntity<List<Receta>> home() {
+    public ResponseEntity<List<com.demo.demo.dto.RecetaDTO>> home() {
         return ResponseEntity.ok(recetaService.listarPopulares());
     }
 
     @GetMapping("/buscar")
-    public ResponseEntity<List<Receta>> buscar(
+    public ResponseEntity<List<com.demo.demo.dto.RecetaDTO>> buscar(
             @RequestParam(required = false) String nombre,
             @RequestParam(required = false) String tipoCocina,
             @RequestParam(required = false) String ingredientes,

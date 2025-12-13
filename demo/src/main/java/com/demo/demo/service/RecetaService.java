@@ -43,12 +43,16 @@ public class RecetaService {
         this.userRepository = userRepository;
     }
 
-    public List<Receta> listarTodas() {
-        return recetaRepository.findAll();
+    public List<com.demo.demo.dto.RecetaDTO> listarTodas() {
+        return recetaRepository.findAll().stream()
+                .map(this::convertirARecetaDTO)
+                .toList();
     }
 
-    public List<Receta> listarPopulares() {
-        return recetaRepository.findByPopularTrue();
+    public List<com.demo.demo.dto.RecetaDTO> listarPopulares() {
+        return recetaRepository.findByPopularTrue().stream()
+                .map(this::convertirARecetaDTO)
+                .toList();
     }
 
     public Optional<Receta> obtenerPorId(Long id) {
@@ -59,21 +63,43 @@ public class RecetaService {
         return recetaRepository.save(receta);
     }
 
-    public List<Receta> buscar(String nombre, String tipoCocina, String ingredientes, String pais, String dificultad,
+    public List<com.demo.demo.dto.RecetaDTO> buscar(String nombre, String tipoCocina, String ingredientes, String pais,
+            String dificultad,
             Boolean popular) {
+        List<Receta> recetas;
         if (popular != null)
-            return recetaRepository.findByPopularTrue();
-        if (nombre != null && !nombre.isEmpty())
-            return recetaRepository.findByNombreContainingIgnoreCase(nombre);
-        if (tipoCocina != null && !tipoCocina.isEmpty())
-            return recetaRepository.findByTipoCocinaContainingIgnoreCase(tipoCocina);
-        if (ingredientes != null && !ingredientes.isEmpty())
-            return recetaRepository.findByIngredientesContainingIgnoreCase(ingredientes);
-        if (pais != null && !pais.isEmpty())
-            return recetaRepository.findByPaisOrigenContainingIgnoreCase(pais);
-        if (dificultad != null && !dificultad.isEmpty())
-            return recetaRepository.findByDificultadContainingIgnoreCase(dificultad);
-        return recetaRepository.findAll();
+            recetas = recetaRepository.findByPopularTrue();
+        else if (nombre != null && !nombre.isEmpty())
+            recetas = recetaRepository.findByNombreContainingIgnoreCase(nombre);
+        else if (tipoCocina != null && !tipoCocina.isEmpty())
+            recetas = recetaRepository.findByTipoCocinaContainingIgnoreCase(tipoCocina);
+        else if (ingredientes != null && !ingredientes.isEmpty())
+            recetas = recetaRepository.findByIngredientesContainingIgnoreCase(ingredientes);
+        else if (pais != null && !pais.isEmpty())
+            recetas = recetaRepository.findByPaisOrigenContainingIgnoreCase(pais);
+        else if (dificultad != null && !dificultad.isEmpty())
+            recetas = recetaRepository.findByDificultadContainingIgnoreCase(dificultad);
+        else
+            recetas = recetaRepository.findAll();
+
+        return recetas.stream()
+                .map(this::convertirARecetaDTO)
+                .toList();
+    }
+
+    private com.demo.demo.dto.RecetaDTO convertirARecetaDTO(Receta receta) {
+        com.demo.demo.dto.RecetaDTO dto = new com.demo.demo.dto.RecetaDTO();
+        dto.setId(receta.getId());
+        dto.setNombre(receta.getNombre());
+        dto.setTipoCocina(receta.getTipoCocina());
+        dto.setIngredientes(receta.getIngredientes());
+        dto.setPaisOrigen(receta.getPaisOrigen());
+        dto.setDificultad(receta.getDificultad());
+        dto.setTiempoCoccion(receta.getTiempoCoccion());
+        dto.setInstrucciones(receta.getInstrucciones());
+        dto.setImagenUrl(receta.getImagenUrl());
+        dto.setPopular(receta.isPopular());
+        return dto;
     }
 
     public void agregarMedia(Long recetaId, List<RecetaMediaDTO> mediaDtos) {

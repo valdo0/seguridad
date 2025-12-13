@@ -6,6 +6,7 @@
   <title th:text="${nombre}">Receta</title>
   <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
   <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 </head>
 <body class="bg-light">
   <div th:replace="~{fragments/navbar :: navbar}"></div>
@@ -20,6 +21,20 @@
 
       <div class="card-body p-5">
         <h1 class="card-title text-center mb-4" th:text="${nombre}"></h1>
+
+        <!-- Share Buttons -->
+        <div class="d-flex justify-content-center gap-3 mb-4">
+          <a th:href="'https://wa.me/?text=' + ${nombre} + ' - ' + 'http://localhost:8081/recetas/' + ${receta.id}" 
+             target="_blank" 
+             class="btn btn-success btn-sm">
+            <i class="bi bi-whatsapp"></i> Compartir por WhatsApp
+          </a>
+          <button type="button" 
+                  class="btn btn-danger btn-sm" 
+                  th:onclick="'navigator.clipboard.writeText(\'http://localhost:8081/recetas/' + ${receta.id} + '\'); alert(\'Link copiado! Ahora puedes pegarlo en Instagram\');'">
+            <i class="bi bi-instagram"></i> Copiar link para Instagram
+          </button>
+        </div>
 
         <div class="d-flex justify-content-center gap-5 mb-4">
           <p class="mb-0"><strong>Dificultad:</strong> <span th:text="${dificultad}"></span></p>
