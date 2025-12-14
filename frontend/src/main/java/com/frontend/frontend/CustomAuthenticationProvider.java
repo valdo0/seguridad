@@ -14,16 +14,17 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 
+@Component
+public class CustomAuthenticationProvider implements AuthenticationProvider {
 
-    @Component
-    public class CustomAuthenticationProvider implements AuthenticationProvider {
+    private TokenStore tokenStore;
+    private RestTemplate restTemplate;
 
-        private TokenStore tokenStore;
-
-        public CustomAuthenticationProvider(TokenStore tokenStore) {
-            super();
-            this.tokenStore = tokenStore;
-        }
+    public CustomAuthenticationProvider(TokenStore tokenStore, RestTemplate restTemplate) {
+        super();
+        this.tokenStore = tokenStore;
+        this.restTemplate = restTemplate;
+    }
 
     public Authentication authenticate(final Authentication authentication) throws AuthenticationException {
         final String name = authentication.getName();
@@ -33,11 +34,11 @@ import org.springframework.web.client.RestTemplate;
         requestBody.add("username", name);
         requestBody.add("password", password);
 
-        final var restTemplate = new RestTemplate();
         String token;
 
         try {
-            final var responseEntity = restTemplate.postForEntity("http://localhost:8080/login", requestBody, String.class);
+            final var responseEntity = restTemplate.postForEntity("http://localhost:8080/login", requestBody,
+                    String.class);
             token = responseEntity.getBody().replace("{\"token\":\"", "").replace("\"}", "");
         } catch (org.springframework.web.client.HttpClientErrorException.Unauthorized ex) {
             throw new BadCredentialsException("Usuario o contraseña incorrectos");
@@ -53,8 +54,8 @@ import org.springframework.web.client.RestTemplate;
         return new UsernamePasswordAuthenticationToken(name, password, authorities);
     }
 
-        @Override
-        public boolean supports(Class authentication) {
-            return authentication.equals(UsernamePasswordAuthenticationToken.class);
-        }
+    @Override
+    public boolean supports(Class authentication) {
+        return authentication.equals(UsernamePasswordAuthenticationToken.class);
     }
+}

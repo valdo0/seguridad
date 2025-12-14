@@ -20,24 +20,29 @@ public class AuthController {
 
     private final String backendUrl = "http://localhost:8080/register";
 
+    private final RestTemplate restTemplate;
+
+    public AuthController(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
 
     @GetMapping("/login")
     public String login() {
         return "login";
     }
+
     @GetMapping("/register")
     public String register(Model model) {
         return "register";
     }
+
     @PostMapping("/register")
     public String registerUser(
             @RequestParam String username,
             @RequestParam String email,
             @RequestParam String password,
-            Model model
-    ) {
+            Model model) {
         try {
-            RestTemplate restTemplate = new RestTemplate();
 
             Map<String, String> requestBody = new HashMap<>();
             requestBody.put("username", username);

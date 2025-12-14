@@ -17,8 +17,8 @@ public class UserService {
     private final String baseUrl = "http://localhost:8080/api/usuarios";
     private final TokenStore tokenStore;
 
-    public UserService(TokenStore tokenStore) {
-        this.restTemplate = new RestTemplate();
+    public UserService(TokenStore tokenStore, RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
         this.tokenStore = tokenStore;
     }
 

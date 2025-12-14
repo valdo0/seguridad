@@ -14,8 +14,11 @@ import com.frontend.frontend.service.RecetaService;
 @RequestMapping("/recetas")
 public class RecetasController {
 
-    @Autowired
-    private RecetaService recetaService;
+    private final RecetaService recetaService;
+
+    public RecetasController(RecetaService recetaService) {
+        this.recetaService = recetaService;
+    }
 
     @GetMapping
     public String listarRecetas(

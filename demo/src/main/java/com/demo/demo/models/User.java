@@ -12,12 +12,12 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(name="users",uniqueConstraints = {
-    @UniqueConstraint(name = "UK_USUARIO_EMAIL",columnNames = "EMAIL"),        
+@Table(name = "users", uniqueConstraints = {
+    @UniqueConstraint(name = "UK_USUARIO_EMAIL", columnNames = "EMAIL"),
 })
 public class User implements UserDetails {
   @Id
-  @GeneratedValue(strategy=GenerationType.IDENTITY)
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Integer id;
 
   private String username;
@@ -58,35 +58,39 @@ public class User implements UserDetails {
     this.password = password;
   }
 
-@Override
-public Collection getAuthorities() {
+  @Override
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  public Collection getAuthorities() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'getAuthorities'");
-}
+  }
 
-@Override
-public boolean isAccountNonExpired() {
+  @Override
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  public boolean isAccountNonExpired() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'isAccountNonExpired'");
-}
+  }
 
-@Override
-public boolean isAccountNonLocked() {
+  @Override
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  public boolean isAccountNonLocked() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'isAccountNonLocked'");
-}
+  }
 
-@Override
-public boolean isCredentialsNonExpired() {
+  @Override
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  public boolean isCredentialsNonExpired() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'isCredentialsNonExpired'");
-}
+  }
 
-@Override
-public boolean isEnabled() {
+  @Override
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  public boolean isEnabled() {
     // TODO Auto-generated method stub
     throw new UnsupportedOperationException("Unimplemented method 'isEnabled'");
-}
-
+  }
 
 }

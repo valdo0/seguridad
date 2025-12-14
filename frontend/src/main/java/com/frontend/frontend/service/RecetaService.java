@@ -23,8 +23,8 @@ public class RecetaService {
     private final String baseUrl = "http://localhost:8080/api/recetas";
     private final TokenStore tokenStore;
 
-    public RecetaService(TokenStore tokenStore) {
-        this.restTemplate = new RestTemplate();
+    public RecetaService(TokenStore tokenStore, RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
         this.tokenStore = tokenStore;
     }
 
